@@ -136,9 +136,11 @@ The superspreader problem has diminishing returns [5]. In one world, the people 
 
 ### Vaccination breaks it
 
-Here is the example from our proposal. Patients s and t are both cared for by nurses a and b. To keep it simple, say every contact passes the disease and patient s is the first case.
+Here is the example from our proposal, also shown in Figure 1. Patients s and t are both cared for by nurses a and b. To keep it simple, say every contact passes the disease and patient s is the first case.
 
 ![The 4-person counterexample](results/anim_counterexample.gif)
+
+*Figure 1. The 4-person example: no vaccine, then nurse a vaccinated, then nurses a and b vaccinated. The second dose prevents more infections than the first.*
 
 | Vaccinated | Infected | Prevented by this dose |
 |---|---|---|
@@ -175,7 +177,9 @@ All comparisons between methods use the 10,000 scoring worlds. Only the ratio to
 
 ![Ratio to the optimum for k up to 3](results/fig_ratio.png)
 
-*Each method's f(S) divided by the optimal f(S) from brute force, for 1 to 3 doses.*
+*Figure 2. Each method's f(S) divided by the optimal f(S) from brute force, for 1 to 3 doses, on the choosing worlds. 1.00 means the method found the optimum.*
+
+Figure 2 compares every method with the optimum.
 
 - Greedy picked exactly the optimal set in all 9 cases of the main run (3 levels × k = 1, 2, 3).
 - To make sure this was not luck, we reran k ≤ 2 with three other random seeds. Greedy was optimal again in all 18 cases.
@@ -189,6 +193,10 @@ Why did greedy do so well without a guarantee? We think one reason is that the o
 ### 7.2 Infections prevented by each method
 
 ![Infections prevented, k = 1 to 10](results/fig_averted.png)
+
+*Figure 3. Expected infections prevented for 1 to 10 doses, on the 10,000 scoring worlds. Stars mark the brute-force optimum for k ≤ 3.*
+
+Figure 3 shows how many infections each method prevents as the number of doses grows. Greedy (blue) is on top or tied at almost every point. The table gives the values with 10 doses.
 
 | Infections prevented with 10 doses | low | medium | high |
 |---|---|---|---|
@@ -204,17 +212,19 @@ Why did greedy do so well without a guarantee? We think one reason is that the o
 - Random never reached half of greedy.
 - The only time a method scored above greedy on the scoring worlds was weighted degree at low with one dose (1.83 against 1.77). Nurses 1115 and 1210 are almost tied there, and the brute-force winner even switched between them depending on the seed.
 
-Here is one outbreak from the scoring worlds, with 5 doses at the medium level. It is the example closest to the averages, out of 640,000 (10,000 worlds × 64 possible first cases). It is only one example: over all 10,000 worlds, greedy prevents about 14 infections, degree about 11 and random about 3.
+Figure 4 shows one outbreak from the scoring worlds, with 5 doses at the medium level. It is the example closest to the averages, out of 640,000 (10,000 worlds × 64 possible first cases). It is only one example: over all 10,000 worlds, greedy prevents about 14 infections, degree about 11 and random about 3.
 
 ![The same outbreak with no vaccine, random, degree and greedy](results/anim_ward.gif)
+
+*Figure 4. The same outbreak (same world, same first case, a nurse) with no vaccine and with 5 doses picked by random, degree and greedy. 23, 18, 11 and 8 people get infected.*
 
 ### 7.3 Q2: CELF is faster, but drifts away from greedy as spread grows
 
 ![Evaluations and seconds for k = 10](results/fig_cost.png)
 
-*Evaluations of f and seconds for k = 10 (log scale). The label on each CELF bar is how many times cheaper it was than greedy.*
+*Figure 5. Evaluations of f and seconds for k = 10 (log scale). The label on each CELF bar is how many times cheaper it was than greedy.*
 
-We ran this with 4 random seeds, so each seed has its own choosing and scoring worlds.
+Figure 5 shows the cost. On the ward, CELF needed 5 to 8 times fewer evaluations than greedy. To check whether it still picks the same people, we ran this with 4 random seeds, so each seed has its own choosing and scoring worlds.
 
 | | low | medium | high |
 |---|---|---|---|
@@ -233,15 +243,17 @@ To see what happens inside CELF, we traced it round by round on the same worlds 
 
 ![CELF round by round](results/fig_celf_trace.png)
 
-*Blue: true gain of the best available person (greedy's pick). Orange: gain of the person CELF picked. Open circles: the old gain CELF had stored for the best person. Gray bands: rounds where CELF missed the best person.*
+*Figure 6. CELF round by round, for 10 doses. Blue: true gain of the best available person (greedy's pick). Orange: gain of the person CELF picked. Open circles: the old gain CELF had stored for the best person. Gray bands: rounds where CELF missed the best person.*
 
 | | low | medium | high |
 |---|---|---|---|
 | Recomputed gains that went **up** | 0 of 68 | 4 of 49 | 9 of 9 |
 | Rounds where CELF missed the best person | 0 of 10 | 3 of 10 | 7 of 10 |
 
+Figure 6 and the table show the difference between the levels.
+
 - At **low**, every recomputed gain went down. The objective behaved as if it had diminishing returns, so CELF matched greedy in every round.
-- At **high**, every recomputed gain went up. So from round 2 on, CELF recomputed the person on top, saw that their gain had grown past everyone else's old gain, and took them right away. That is why it used the minimum, $84 = 75 + 9$ evaluations. Meanwhile, from round 5 on, the best person was always nurse 1210, whose true gain grew from 2.54 to 3.52. CELF still trusted the old value 1.63 from round 1 and never looked at this nurse again.
+- At **high**, every recomputed gain went up. So from round 2 on, CELF recomputed the person on top, saw that their gain had grown past everyone else's old gain, and took them right away. That is why it used the minimum, $84 = 75 + 9$ evaluations. Meanwhile, from round 5 on (right panel of Figure 6), the best person was always nurse 1210, whose true gain grew from 2.54 to 3.52. CELF still trusted the old value 1.63 from round 1 and never looked at this nurse again.
 
 So the cheapest CELF run was also the most wrong one. This is the logic behind it: an old gain that is too low hides a good person, and a recomputed gain that goes up makes CELF stop early, so it never finds out.
 
@@ -266,9 +278,11 @@ One note on fairness: for the superspreader problem, greedy also used 9,815 eval
 
 ![Roles of the 10 people each method chose](results/fig_roles.png)
 
-With 10 doses, the superspreader picks prevented 3.47, 1.12 and **-1.01** infections at the three levels (greedy: 5.99, 19.73, 25.33). At high, $f$ was negative for every k from 6 to 10.
+*Figure 7. Roles of the 10 people each method picked with 10 doses. The whole ward has 27 NUR, 11 MED, 8 ADM and 29 PAT.*
 
-The reason follows from the two sections above. The first superspreader already sits in the big group, so any later pick only adds spread in worlds where it starts somewhere else. That makes the next picks isolated people on the edge of the ward, mostly patients (6 of 10 at high). Vaccinating them hardly blocks anything, and since the first case is chosen among unvaccinated people, removing them makes it more likely that the outbreak starts in the big group, which is the non-monotone effect from Section 6.
+With 10 doses, the superspreader picks prevented 3.47, 1.12 and **-1.01** infections at the three levels (greedy: 5.99, 19.73, 25.33). At high, $f$ was negative for every k from 6 to 10 (the green line in Figure 3).
+
+The reason follows from the two sections above. The first superspreader already sits in the big group, so any later pick only adds spread in worlds where it starts somewhere else. That makes the next picks isolated people on the edge of the ward, mostly patients (6 of 10 at high, Figure 7). Vaccinating them hardly blocks anything, and since the first case is chosen among unvaccinated people, removing them makes it more likely that the outbreak starts in the big group, which is the non-monotone effect from Section 6.
 
 The negative value is not a bug. If the first case were chosen from all 75 people, every set of size k would be scaled by the same factor $(75 - k)/75$, so the values would change but the ranking of methods and the sets chosen would not.
 
@@ -277,14 +291,14 @@ The negative value is not a bug. If the first case were chosen from all 75 peopl
 ### 7.7 Who gets the vaccine: nurses
 
 - Brute force picked only nurses for k ≤ 3, at all three levels.
-- Greedy's 10 picks were 7 nurses and 3 doctors at low and medium, and 8 nurses, 1 doctor and 1 admin at high. **Never a patient.**
+- Greedy's 10 picks were 7 nurses and 3 doctors at low and medium, and 8 nurses, 1 doctor and 1 admin at high. **Never a patient** (Figure 7).
 - This fits the data in Section 2. Patients rarely meet each other, and one nurse meets about 15 of the 29 patients, so the paths between patients go through nurses. Vaccinating a nurse cuts many of those paths at once.
 
 ### 7.8 Simple rules
 
 - **Weighted degree was the strongest simple rule.** At low and medium with 10 doses, the 10 people with the longest total contact time were exactly greedy's 10. At high it was 25.22 against 25.33. This makes sense in our model, because a longer contact means a higher chance of passing the disease, so the people with the most contact time are the main paths.
 - **Greedy's lead is biggest with few doses:** 3.12 against 2.58 at medium with one dose, 6.05 against 5.41 with two, and 4.87 against 4.14 at high with two. Weighted degree ranks people one by one and cannot see that two nurses might cover the same patients. Greedy can, because it recomputes the gain after each pick.
-- **Degree was weak at low spread.** With one dose at low, it reached only 35% of the optimum, because it picked an admin staff member (1098) who met many people but only briefly. Short contacts rarely pass the disease at low spread. At high spread short contacts matter more, and degree reached 82% to 94% of the optimum.
+- **Degree was weak at low spread.** With one dose at low, it reached only 35% of the optimum (Figure 2), because it picked an admin staff member (1098) who met many people but only briefly. Short contacts rarely pass the disease at low spread. At high spread short contacts matter more, and degree reached 82% to 94% of the optimum.
 
 ## 8. Trade-offs
 
@@ -370,20 +384,20 @@ The tests check the exact values of the 4-person and 6-person examples, the infe
 
 ## 13. References
 
-[1] World Health Organization, "WHO launches first ever global report on infection prevention and control," news release, 2022.
+[1] World Health Organization, "WHO launches first ever global report on infection prevention and control," news release, 6 May 2022. https://www.who.int/news/item/06-05-2022-who-launches-first-ever-global-report-on-infection-prevention-and-control
 
 [2] CDC, "Use of influenza A (H1N1) 2009 monovalent vaccine: recommendations of the Advisory Committee on Immunization Practices (ACIP)," *MMWR Recommendations and Reports*, 58(RR-10), 2009.
 
-[3] P. Vanhems et al., "Estimating potential infection transmission routes in hospital wards using wearable proximity sensors," *PLOS ONE*, 8(9): e73970, 2013.
+[3] P. Vanhems et al., "Estimating potential infection transmission routes in hospital wards using wearable proximity sensors," *PLOS ONE*, 8(9): e73970, 2013. https://doi.org/10.1371/journal.pone.0073970
 
 [4] SocioPatterns, Hospital ward dynamic contact network. http://www.sociopatterns.org/datasets/hospital-ward-dynamic-contact-network/
 
-[5] D. Kempe, J. Kleinberg, and É. Tardos, "Maximizing the spread of influence through a social network," in *Proc. KDD*, 2003.
+[5] D. Kempe, J. Kleinberg, and É. Tardos, "Maximizing the spread of influence through a social network," in *Proc. KDD*, 2003. https://doi.org/10.1145/956750.956769
 
-[6] G. L. Nemhauser, L. A. Wolsey, and M. L. Fisher, "An analysis of approximations for maximizing submodular set functions," *Mathematical Programming*, 14: 265-294, 1978.
+[6] G. L. Nemhauser, L. A. Wolsey, and M. L. Fisher, "An analysis of approximations for maximizing submodular set functions I," *Mathematical Programming*, 14: 265-294, 1978. https://doi.org/10.1007/BF01588971
 
-[7] J. Leskovec, A. Krause, C. Guestrin, C. Faloutsos, J. VanBriesen, and N. Glance, "Cost-effective outbreak detection in networks," in *Proc. KDD*, 2007.
+[7] J. Leskovec, A. Krause, C. Guestrin, C. Faloutsos, J. VanBriesen, and N. Glance, "Cost-effective outbreak detection in networks," in *Proc. KDD*, 2007. https://doi.org/10.1145/1281192.1281239
 
 [8] SNAP, email-Eu-core network. https://snap.stanford.edu/data/email-Eu-core.html
 
-[9] W. Chen, C. Wang, and Y. Wang, "Scalable influence maximization for prevalent viral marketing in large-scale social networks," in *Proc. KDD*, 2010.
+[9] W. Chen, C. Wang, and Y. Wang, "Scalable influence maximization for prevalent viral marketing in large-scale social networks," in *Proc. KDD*, 2010. https://doi.org/10.1145/1835804.1835934
