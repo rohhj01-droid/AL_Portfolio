@@ -1,0 +1,52 @@
+people: 75  (ADM 8, MED 11, NUR 27, PAT 29)
+edges (pairs with contact): 1139
+contact intervals: 32,424  = 648,480 seconds
+lines in file: 32,424 
+
+[low] beta = 0.001028, attack rate without vaccine = 10.4%
+[medium] beta = 0.002052, attack rate without vaccine = 30.4%
+[high] beta = 0.005517, attack rate without vaccine = 60.4%
+
+== low infection level: infections prevented (fresh worlds) ==
+method                                k=1      k=2      k=3      k=5     k=10
+brute force                                                                  
+greedy                               1.79     3.12     4.04     5.16     5.99
+CELF                                 1.79     3.12     4.04     5.16     5.99
+superspreader (CELF on spread)       1.79     2.87     2.86     3.01     2.98
+degree                               0.63     1.57     2.99     4.34     5.77
+weighted degree                      1.79     3.00     4.04     5.11     5.99
+betweenness                          1.36     2.81     3.47     4.88     5.78
+random                               0.29     0.44     0.85     1.40     2.67
+CELF picked the same people as greedy for 10 of 10 budgets
+greedy: 705 evaluations, 2.3 s for k=10
+CELF: 146 evaluations, 1.2 s for k=10
+
+== medium infection level: infections prevented (fresh worlds) ==
+method                                k=1      k=2      k=3      k=5     k=10
+brute force                                                                  
+greedy                               3.09     6.02     9.20    14.40    19.75
+CELF                                 3.09     5.84     8.82    14.19    19.75
+superspreader (CELF on spread)       2.53     2.66     2.49     1.98     1.20
+degree                               1.45     3.55     6.18    11.05    18.64
+weighted degree                      2.53     5.34     9.20    14.19    19.75
+betweenness                          2.19     4.99     7.05    12.94    18.58
+random                               0.66     1.06     1.96     3.39     6.83
+CELF picked the same people as greedy for 7 of 10 budgets
+greedy: 705 evaluations, 6.3 s for k=10
+CELF: 123 evaluations, 1.2 s for k=10
+
+== high infection level: infections prevented (fresh worlds) ==
+method                                k=1      k=2      k=3      k=5     k=10
+brute force                                                                  
+greedy                               2.50     4.84     7.34    12.42    25.31
+CELF                                 2.50     4.84     7.34    11.93    22.51
+superspreader (CELF on spread)       2.04     1.54     1.07     0.59    -0.20
+degree                               2.04     4.56     6.89    10.72    22.02
+weighted degree                      2.28     4.12     6.90    11.76    25.21
+betweenness                          2.12     4.48     6.25    10.50    21.73
+random                               0.86     1.59     2.58     4.49     9.37
+CELF picked the same people as greedy for 4 of 10 budgets
+greedy: 705 evaluations, 10.5 s for k=10
+CELF: 84 evaluations, 1.4 s for k=10
+
+saved 210 rows to results/seed_check/k10_seed30.csv

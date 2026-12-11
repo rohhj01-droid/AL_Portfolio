@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.idea/
+.venv/
+# data files are downloaded, not committed (see data/README.md)
+data/*.gz
+data/*.dat
+data/*.txt
+results/smoke*

@@ -1,0 +1,12 @@
+people: 986  (NA 986)
+edges (pairs with contact): 16064
+beta = 0.04996, attack rate without vaccine = 30.2%
+
+vaccination   greedy:   9,815 evaluations,    92.2 s, value at k=10: 42.31
+vaccination   CELF  :     996 evaluations,     8.0 s, value at k=10: 42.31
+superspreader greedy:   9,815 evaluations,     0.2 s, value at k=10: 550.60
+superspreader CELF  :   1,981 evaluations,     0.0 s, value at k=10: 550.60
+vaccination: CELF picked the same people as greedy for 3 of 10 budgets
+superspreader: CELF picked the same people as greedy for 10 of 10 budgets
+
+saved 40 rows to results/scalability.csv
