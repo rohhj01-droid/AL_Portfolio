@@ -1,6 +1,6 @@
 # Who Gets the Vaccine? Greedy and CELF When Diminishing Returns Break
 
-**Presentation video:** (link to be added)
+**Presentation video:** https://youtu.be/4G481fkfPdg
 
 This is my write-up of our team project for DCCS 309 Algorithms. The question is simple: if a hospital ward has only a few vaccine doses, who should get them? Greedy is the standard answer for problems like this, and CELF is the standard way to make greedy fast. Both are backed by a well-known theory. But that theory needs a property called diminishing returns, and vaccination does not have it. So we tested how well greedy and CELF still work when the theory does not cover them, on a real contact network from a hospital ward.
 
